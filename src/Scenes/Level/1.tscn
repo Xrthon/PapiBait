@@ -39,7 +39,7 @@ position = Vector2(1110, 189)
 
 [node name="Player" parent="." unique_id=1574514256 instance=ExtResource("4_hs1xu")]
 top_level = true
-position = Vector2(850, 354)
+position = Vector2(70, 272)
 
 [node name="interact_bouton" parent="." unique_id=367484077 node_paths=PackedStringArray("level_door") instance=ExtResource("3_arfpa")]
 position = Vector2(1938, 428)

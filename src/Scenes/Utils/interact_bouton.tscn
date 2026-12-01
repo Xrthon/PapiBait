@@ -20,6 +20,7 @@ size = Vector2(78, 8)
 script = ExtResource("1_x8d1k")
 
 [node name="BoutonUp" type="RigidBody2D" parent="." unique_id=2029944733]
+freeze = true
 
 [node name="Bouton" type="Sprite2D" parent="BoutonUp" unique_id=508575242]
 texture = ExtResource("2_0p1io")
@@ -35,6 +36,7 @@ position = Vector2(1.5, 10)
 shape = SubResource("RectangleShape2D_fpbgb")
 
 [node name="BoutonDown" type="RigidBody2D" parent="." unique_id=1372601946]
+freeze = true
 
 [node name="Sprite2D" type="Sprite2D" parent="BoutonDown" unique_id=1236104023]
 texture = ExtResource("3_x8d1k")
