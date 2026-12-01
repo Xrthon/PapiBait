@@ -12,6 +12,7 @@ const CONTROL_ACTIONS : Array = [
 	{ "action": &"toggle_fullscreen", "description": "Plein écran" },
 	{ "action": &"toggle_debug_overlay", "description": "Données techniques" },
 	{ "action": &"finish_level", "description": "Finir le niveau (test)", "debug_only": true },
+	{ "action": &"quit", "description": "Quitter (arcade : Start + Select)" },
 ]
 const KEY_NAMES : Dictionary = {
 	KEY_SPACE: "Espace",
@@ -21,6 +22,20 @@ const KEY_NAMES : Dictionary = {
 	KEY_RIGHT: "Flèche droite",
 	KEY_UP: "Flèche haut",
 	KEY_DOWN: "Flèche bas",
+}
+const JOYSTICK_DIRECTION_NAMES : Dictionary = {
+	Vector2i(JOY_AXIS_LEFT_X, -1): "Joystick gauche",
+	Vector2i(JOY_AXIS_LEFT_X, 1): "Joystick droite",
+	Vector2i(JOY_AXIS_LEFT_Y, -1): "Joystick haut",
+	Vector2i(JOY_AXIS_LEFT_Y, 1): "Joystick bas",
+}
+const ARCADE_BUTTON_NAMES : Dictionary = {
+	JOY_BUTTON_A: "Bouton X",
+	JOY_BUTTON_B: "Bouton B",
+	JOY_BUTTON_X: "Bouton Y",
+	JOY_BUTTON_Y: "Bouton A",
+	JOY_BUTTON_BACK: "Select",
+	JOY_BUTTON_START: "Start",
 }
 const MOUSE_BUTTON_NAMES : Dictionary = {
 	MOUSE_BUTTON_LEFT: "Clic gauche",
@@ -72,6 +87,12 @@ func _get_event_text(input_event : InputEvent) -> String:
 	if input_event is InputEventMouseButton:
 		var mouse_event : InputEventMouseButton = input_event
 		return MOUSE_BUTTON_NAMES.get(mouse_event.button_index, "")
+	if input_event is InputEventJoypadMotion:
+		var motion_event : InputEventJoypadMotion = input_event
+		return JOYSTICK_DIRECTION_NAMES.get(Vector2i(motion_event.axis, signi(roundi(motion_event.axis_value))), "")
+	if input_event is InputEventJoypadButton:
+		var button_event : InputEventJoypadButton = input_event
+		return ARCADE_BUTTON_NAMES.get(button_event.button_index, "")
 	return ""
 
 func _add_cell(text : String, type_variation : StringName) -> void:

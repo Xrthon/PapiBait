@@ -36,28 +36,6 @@ Emplacement : `src/Scripts/Trap/insect_swarm.gd` (`_flock_force`, `_seek`, `_wal
 
 ---
 
-### Lancer de la roche synchronisé au balancement
-
-**Description :**
-Une roche suspendue à une corde se balance au-dessus du parcours. Quand le joueur traverse un déclencheur, la corde casse et la roche est projetée vers lui. Le défi était de rendre ce lancer crédible : la roche ne doit pas partir à contresens du mouvement de la corde.
-
-1. **Balancement procédural** : chaque pivot de la chaîne (corde, roche) suit `angle = amplitude × sin((t - i × décalage) × 2π / période)`. Le décalage de phase entre les pivots donne l'effet d'une chaîne souple.
-2. **Détection du point bas** : à chaque image, on compare le signe de l'angle avec celui de l'image précédente. Un changement de signe signifie que la roche passe par le point le plus bas, là où elle va le plus vite. Le sens du passage est donné par `-signe(angle - angle_précédent)`, et le signal `passed_lowest_point` est émis avec ce sens.
-3. **Attente du bon passage** : au déclenchement, le piège calcule de quel côté se trouve le joueur, puis attend (`await`) le premier passage au point bas dans cette direction. Les passages dans le mauvais sens sont ignorés.
-4. **Visée** : en mode DIRECT, la roche part en ligne droite vers le joueur à 900 px/s et parcourt la distance jusqu'à lui plus 200 px avant que la gravité s'applique. En mode ARC, on résout les équations du mouvement pour une durée de vol fixée *t* : `vx = dx / t` et `vy = dy / t - ½ × g × t`.
-5. **Roulement** : au sol, la friction ralentit la roche et sa rotation suit la relation de roulement sans glissement `angle += v × dt / rayon`, limitée à un tour complet.
-
-Emplacement : `src/Scripts/Components/animations/swing_component.gd` (`_detect_lowest_point`), `throw_rock_component.gd` (`_wait_for_forward_swing`, `_compute_aim`) et `src/Scripts/Trap/rock.gd`.
-
-**Source :**
-[Projectile motion, Wikipédia](https://en.wikipedia.org/wiki/Projectile_motion) · [Documentation Godot : utiliser les signaux](https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html).
-
-**Illustration (Claude):**
-
-![Synchronisation du lancer et trajectoires](images/lancer_roche.png)
-
----
-
 ### Shader de Game Over
 
 **Description :**

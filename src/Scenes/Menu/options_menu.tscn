@@ -45,22 +45,28 @@ layout_mode = 2
 theme_override_constants/separation = 28
 
 [node name="Title" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
 text = "Paramètres"
 horizontal_alignment = 1
 
-[node name="VolumeGrid" type="GridContainer" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer"]
+[node name="SettingsSection" type="VBoxContainer" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="VolumeGrid" type="GridContainer" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection"]
 layout_mode = 2
 theme_override_constants/h_separation = 28
 theme_override_constants/v_separation = 22
 columns = 3
 
-[node name="MasterVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="MasterVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 layout_mode = 2
 text = "Général"
 
-[node name="MasterVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="MasterVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 44)
 layout_mode = 2
@@ -69,18 +75,18 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="MasterVolumeValue" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="MasterVolumeValue" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "100 %"
 horizontal_alignment = 2
 
-[node name="MusicVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="MusicVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 layout_mode = 2
 text = "Musique"
 
-[node name="MusicVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="MusicVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 44)
 layout_mode = 2
@@ -89,18 +95,18 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="MusicVolumeValue" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="MusicVolumeValue" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "100 %"
 horizontal_alignment = 2
 
-[node name="SfxVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="SfxVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 layout_mode = 2
 text = "Effets"
 
-[node name="SfxVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="SfxVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 44)
 layout_mode = 2
@@ -109,17 +115,35 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="SfxVolumeValue" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/VolumeGrid"]
+[node name="SfxVolumeValue" type="Label" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection/VolumeGrid"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "100 %"
 horizontal_alignment = 2
 
-[node name="FullscreenCheck" type="CheckBox" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer"]
+[node name="FullscreenCheck" type="CheckBox" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Plein écran"
+
+[node name="ControlsButton" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/SettingsSection" instance=ExtResource("5_bouton")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+button_title = "Contrôles"
+
+[node name="ControlsSection" type="VBoxContainer" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ControlsGrid" type="GridContainer" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer/ControlsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 64
+theme_override_constants/v_separation = 10
+columns = 2
 
 [node name="BackButton" parent="PanelContainer/VBoxContainer/CenterContainer/OptionsPanel/VBoxContainer" instance=ExtResource("5_bouton")]
 unique_name_in_owner = true

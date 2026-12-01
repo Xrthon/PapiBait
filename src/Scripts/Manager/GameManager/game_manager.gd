@@ -106,6 +106,8 @@ func _on_scene_changed() -> void:
 	current_level_changed.emit(get_current_level_number())
 
 func _unhandled_input(event : InputEvent) -> void:
+	if get_tree().paused:
+		return
 	if OS.is_debug_build() and is_in_level() and event.is_action_pressed("finish_level"):
 		get_viewport().set_input_as_handled()
 		skip_current_level()
@@ -116,8 +118,20 @@ func skip_current_level() -> void:
 	is_level_skipped = true
 	level_completed.emit()
 
+func is_on_arcade() -> bool:
+	return OS.get_executable_path().to_lower().contains("/home/prof/")
+
+func manage_end_game() -> void:
+	if is_on_arcade():
+		if Input.is_action_pressed("hotkey") and Input.is_action_pressed("quit"):
+			get_tree().quit()
+	else:
+		if Input.is_action_just_pressed("quit"):
+			get_tree().quit()
+
 func _process(delta : float) -> void:
-	if is_in_level():
+	manage_end_game()
+	if is_in_level() and not get_tree().paused:
 		level_elapsed_time += delta
 
 func _reset_level_stats() -> void:
