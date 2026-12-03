@@ -70,6 +70,7 @@ func _flock_force(insect_index : int) -> Vector2:
 	var alignment : Vector2 = Vector2.ZERO
 	var center : Vector2 = Vector2.ZERO
 	var neighbor_count : int = 0
+	
 	for other_index in insects.size():
 		if other_index == insect_index:
 			continue

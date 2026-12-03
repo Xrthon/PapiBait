@@ -32,22 +32,22 @@ layout_mode = 2
 [node name="Start" parent="CenterContainer/VBoxContainer" unique_id=1781382763 instance=ExtResource("3_7jtkx")]
 unique_name_in_owner = true
 layout_mode = 2
-button_title = "Start"
+button_title = "Jouer"
 
 [node name="Options" parent="CenterContainer/VBoxContainer" unique_id=2040875812 instance=ExtResource("3_7jtkx")]
 unique_name_in_owner = true
 layout_mode = 2
 button_title = "Options"
 
-[node name="Leaderboard" parent="CenterContainer/VBoxContainer" instance=ExtResource("3_7jtkx")]
+[node name="Leaderboard" parent="CenterContainer/VBoxContainer" unique_id=603761002 instance=ExtResource("3_7jtkx")]
 unique_name_in_owner = true
 layout_mode = 2
-button_title = "Records"
+button_title = "Classement"
 
 [node name="Quit" parent="CenterContainer/VBoxContainer" unique_id=701147159 instance=ExtResource("3_7jtkx")]
 unique_name_in_owner = true
 layout_mode = 2
-button_title = "Quit"
+button_title = "Quitter"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
